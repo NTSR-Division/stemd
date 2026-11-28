@@ -361,8 +361,8 @@ waiting.
 
 The weights are 168 to 672 MB per artefact and never change. The server
 downloads them on first run from this project's releases
-([models-v2](https://github.com/nsaintot/stemd/releases/tag/models-v2),
-[models-v3](https://github.com/nsaintot/stemd/releases/tag/models-v3)) into
+([models-v2](https://github.com/ntsr-division/stemd/releases/tag/models-v2),
+[models-v3](https://github.com/ntsr-division/stemd/releases/tag/models-v3)) into
 `~/Library/Application Support/stemd/models`, never into the bundle, whose
 contents the code signature covers.
 

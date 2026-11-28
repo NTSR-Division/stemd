@@ -6,7 +6,7 @@ the program.
 ## Clone
 
 ```bash
-git clone --recurse-submodules https://github.com/nsaintot/stemd
+git clone --recurse-submodules https://github.com/ntsr-division/stemd
 cargo build --release
 ```
 
@@ -400,9 +400,9 @@ reads.
 
 The models are served from this project's own releases and pinned by SHA-256:
 the demucs models from
-[models-v2](https://github.com/nsaintot/stemd/releases/tag/models-v2) and
+[models-v2](https://github.com/ntsr-division/stemd/releases/tag/models-v2) and
 `stemd_roformer` from
-[models-v3](https://github.com/nsaintot/stemd/releases/tag/models-v3). The
+[models-v3](https://github.com/ntsr-division/stemd/releases/tag/models-v3). The
 demucs models are byte-for-byte copies of
 [mlx-community's](https://huggingface.co/mlx-community/demucs-mlx) conversions,
 mirrored so the app depends only on this project's releases. Nobody publishes an

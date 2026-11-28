@@ -36,7 +36,7 @@ use crate::state::AppState;
 pub(crate) const FLOOR_DB: f64 = -200.0;
 
 /// The `Link` header on every protocol 1 answer.
-pub(crate) const LINK: &str = "<https://github.com/nsaintot/stemd/blob/main/docs/api.md>; rel=\"deprecation\"; type=\"text/html\"";
+pub(crate) const LINK: &str = "<https://github.com/ntsr-division/stemd/blob/main/docs/api.md>; rel=\"deprecation\"; type=\"text/html\"";
 
 pub fn routes() -> Router<Arc<AppState>> {
     Router::new()

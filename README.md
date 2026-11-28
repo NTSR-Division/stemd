@@ -10,9 +10,9 @@
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 ![GPU](https://img.shields.io/badge/GPU-Metal%20%7C%20CUDA-76b900)
 
-[Download for macOS](https://github.com/nsaintot/stemd/releases/latest) ·
-[Windows](https://github.com/nsaintot/stemd/releases/latest) ·
-[Linux](https://github.com/nsaintot/stemd/releases/latest)
+[Download for macOS](https://github.com/ntsr-division/stemd/releases/latest) ·
+[Windows](https://github.com/ntsr-division/stemd/releases/latest) ·
+[Linux](https://github.com/ntsr-division/stemd/releases/latest)
 
 </div>
 
@@ -79,9 +79,9 @@ Stemd is two things in one program:
 
 | platform | download                                                                                               | needs                                           |
 | -------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| macOS    | [`stemd-<version>-macos-arm64.dmg`](https://github.com/nsaintot/stemd/releases/latest)                 | macOS 14 or later, Apple silicon                |
-| Windows  | [`stemd-<version>-setup.exe`](https://github.com/nsaintot/stemd/releases/latest) or `-windows-x64.zip` | NVIDIA driver 580 or later, else CPU            |
-| Linux    | [`.deb`, `.rpm`, `.AppImage`](https://github.com/nsaintot/stemd/releases/latest), x86\_64 or aarch64   | glibc 2.35 or later, NVIDIA driver 580 or later |
+| macOS    | [`stemd-<version>-macos-arm64.dmg`](https://github.com/ntsr-division/stemd/releases/latest)                 | macOS 14 or later, Apple silicon                |
+| Windows  | [`stemd-<version>-setup.exe`](https://github.com/ntsr-division/stemd/releases/latest) or `-windows-x64.zip` | NVIDIA driver 580 or later, else CPU            |
+| Linux    | [`.deb`, `.rpm`, `.AppImage`](https://github.com/ntsr-division/stemd/releases/latest), x86\_64 or aarch64   | glibc 2.35 or later, NVIDIA driver 580 or later |
 
 
 Every link opens the latest release. The first run downloads the model
@@ -160,7 +160,7 @@ Building needs `cmake`, Rust 1.89 or later, and a recursive clone.
 packaging and every flag.
 
 ```bash
-git clone --recurse-submodules https://github.com/nsaintot/stemd
+git clone --recurse-submodules https://github.com/ntsr-division/stemd
 cargo build --release
 ```
 

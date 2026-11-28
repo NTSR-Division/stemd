@@ -14,4 +14,4 @@ pre-trained weights are mostly usable for research purpose. Making a real app
 of it is out of the scope of those terms, and so this is not something I can
 officially support through Facebook."
 
-https://github.com/nsaintot/stemd/blob/main/docs/models.md
+https://github.com/ntsr-division/stemd/blob/main/docs/models.md
