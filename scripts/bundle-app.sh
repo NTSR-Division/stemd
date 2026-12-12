@@ -237,7 +237,7 @@ $ICON_PLIST
     <key>LSMinimumSystemVersion</key>        <string>$MACOS_MIN</string>
     <key>NSHighResolutionCapable</key>       <true/>
     <!-- Sparkle: the feed of the latest release, the key its .dmg is signed with. -->
-    <key>SUFeedURL</key>                     <string>https://github.com/nsaintot/stemd/releases/latest/download/appcast.xml</string>
+    <key>SUFeedURL</key>                     <string>https://github.com/ntsr-division/stemd/releases/latest/download/appcast.xml</string>
     <key>SUPublicEDKey</key>                 <string>$SPARKLE_PUBLIC_KEY</string>
     <key>SUEnableAutomaticChecks</key>       <true/>
     <!-- Advertises _stemd._tcp and serves on the LAN. -->

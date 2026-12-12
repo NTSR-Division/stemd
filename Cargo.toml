@@ -19,7 +19,7 @@ edition = "2024"
 # 1.89 for `File::try_lock`, which keeps a second server off a cache in use.
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/nsaintot/stemd"
+repository = "https://github.com/ntsr-division/stemd"
 readme = "README.md"
 
 [workspace.dependencies]

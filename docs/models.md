@@ -7,9 +7,9 @@ fail with a digest error, so publish a new tag instead.
 
 | release | files | preset |
 | --- | --- | --- |
-| [models-v2](https://github.com/nsaintot/stemd/releases/tag/models-v2) | `htdemucs.safetensors`, `htdemucs_ft.safetensors` | Fast, Balanced |
-| [models-v2](https://github.com/nsaintot/stemd/releases/tag/models-v2) | `bs_polarformer.safetensors`, `bs_roformer_viperx.safetensors` | none |
-| [models-v3](https://github.com/nsaintot/stemd/releases/tag/models-v3) | `stemd_roformer.safetensors` | Quality |
+| [models-v2](https://github.com/ntsr-division/stemd/releases/tag/models-v2) | `htdemucs.safetensors`, `htdemucs_ft.safetensors` | Fast, Balanced |
+| [models-v2](https://github.com/ntsr-division/stemd/releases/tag/models-v2) | `bs_polarformer.safetensors`, `bs_roformer_viperx.safetensors` | none |
+| [models-v3](https://github.com/ntsr-division/stemd/releases/tag/models-v3) | `stemd_roformer.safetensors` | Quality |
 
 ## Terms
 
@@ -84,7 +84,7 @@ these weights.
 | SHA-256 | `ce3802b634d04d955626cffe038ec5ac8f26ef1c90f3d4cfe5ac542ad6da4b37` |
 | Architecture | BS-RoFormer: dim 256, depth 12, 62 bands, rotary position, 125.2M parameters, float16 |
 | Output | bass, drums, other, vocals; stemd ships drums and vocals and builds harmonics as the remainder |
-| Release | [models-v3](https://github.com/nsaintot/stemd/releases/tag/models-v3) |
+| Release | [models-v3](https://github.com/ntsr-division/stemd/releases/tag/models-v3) |
 
 ### Terms of `stemd_roformer`
 

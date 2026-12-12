@@ -153,7 +153,7 @@ pub const RETIRED: [&str; 4] = [
 const FAST_SOURCE: ModelSource = ModelSource {
     files: &[RemoteFile {
         name: "htdemucs.safetensors",
-        url: "https://github.com/nsaintot/stemd/releases/download/models-v2/htdemucs.safetensors",
+        url: "https://github.com/ntsr-division/stemd/releases/download/models-v2/htdemucs.safetensors",
         sha256: "339d267a7a6983a11eedbdc00413c602a65e9b9103f695fb5c2b2a481cd9d297",
         bytes: 168_005_865,
     }],
@@ -165,7 +165,7 @@ const BALANCED_SOURCE: ModelSource = ModelSource {
 
 const BALANCED_WEIGHTS: RemoteFile = RemoteFile {
     name: "htdemucs_ft.safetensors",
-    url: "https://github.com/nsaintot/stemd/releases/download/models-v2/htdemucs_ft.safetensors",
+    url: "https://github.com/ntsr-division/stemd/releases/download/models-v2/htdemucs_ft.safetensors",
     sha256: "53f03b1ad4b4d211025a35da65460ba61a17547adf9c0544cad0ebcc8d7bbabb",
     bytes: 672_024_519,
 };
@@ -177,7 +177,7 @@ const BALANCED_WEIGHTS: RemoteFile = RemoteFile {
 const QUALITY_SOURCE: ModelSource = ModelSource {
     files: &[RemoteFile {
         name: "stemd_roformer.safetensors",
-        url: "https://github.com/nsaintot/stemd/releases/download/models-v3/stemd_roformer.safetensors",
+        url: "https://github.com/ntsr-division/stemd/releases/download/models-v3/stemd_roformer.safetensors",
         sha256: "ce3802b634d04d955626cffe038ec5ac8f26ef1c90f3d4cfe5ac542ad6da4b37",
         bytes: 250_585_752,
     }],

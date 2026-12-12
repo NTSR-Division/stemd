@@ -17,4 +17,4 @@ In short:
 The weights are provided as is, without warranty of any kind, as set out in
 section 5 of the licence.
 
-https://github.com/nsaintot/stemd/blob/main/docs/models.md
+https://github.com/ntsr-division/stemd/blob/main/docs/models.md

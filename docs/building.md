@@ -6,7 +6,7 @@ the program.
 ## Clone
 
 ```bash
-git clone --recurse-submodules https://github.com/nsaintot/stemd
+git clone --recurse-submodules https://github.com/ntsr-division/stemd
 cargo build --release
 ```
 
@@ -266,7 +266,9 @@ On Windows, the prebuilt also carries OpenBLAS (`libopenblas.lib` and `.dll`).
 The manifest records the `mlx-sys` version, the MLX tag, the target, the C++
 compiler, nvcc, cuDNN and the GPU architectures. On Windows it records only
 `msvc` as the compiler, because newer MSVC toolsets link libraries built by
-older ones. `mlx-sys` refuses a prebuilt that does not match its own build.
+older ones. On Linux it ignores the text in parentheses on the compiler line, so
+`c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0` matches any Ubuntu package of GCC
+11.4.0. `mlx-sys` refuses a prebuilt that does not match its own build.
 
 To make a new prebuilt, bump `MLX_PREBUILT_TAG`, push that tag, and copy the
 SHA-256 lines from the run summary into `mlx-prebuilt.env`. A runner can hit its
@@ -400,9 +402,9 @@ reads.
 
 The models are served from this project's own releases and pinned by SHA-256:
 the demucs models from
-[models-v2](https://github.com/nsaintot/stemd/releases/tag/models-v2) and
+[models-v2](https://github.com/ntsr-division/stemd/releases/tag/models-v2) and
 `stemd_roformer` from
-[models-v3](https://github.com/nsaintot/stemd/releases/tag/models-v3). The
+[models-v3](https://github.com/ntsr-division/stemd/releases/tag/models-v3). The
 demucs models are byte-for-byte copies of
 [mlx-community's](https://huggingface.co/mlx-community/demucs-mlx) conversions,
 mirrored so the app depends only on this project's releases. Nobody publishes an

@@ -36,8 +36,8 @@ SetCompressor /SOLID lzma
 !endif
 
 !define NAME "Stemd"
-!define PUBLISHER "nsaintot"
-!define HOMEPAGE "https://github.com/nsaintot/stemd"
+!define PUBLISHER "ntsr-division"
+!define HOMEPAGE "https://github.com/ntsr-division/stemd"
 !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\stemd"
 
 ; Request the highest level: the all-users option needs a token this process
@@ -85,7 +85,7 @@ VIAddVersionKey "LegalCopyright" "MIT OR Apache-2.0"
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_TEXT "Start Stemd"
 !define MUI_FINISHPAGE_RUN_FUNCTION LaunchStemd
-!define MUI_FINISHPAGE_LINK "github.com/nsaintot/stemd"
+!define MUI_FINISHPAGE_LINK "github.com/ntsr-division/stemd"
 !define MUI_FINISHPAGE_LINK_LOCATION "${HOMEPAGE}"
 
 !insertmacro MULTIUSER_PAGE_INSTALLMODE

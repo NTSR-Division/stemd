@@ -44,7 +44,7 @@ LAME 3.100 (all), statically linked into stemd-server
   LGPL-2.0 (GNU Library General Public License version 2), text in
   LGPL-2.0.txt. Source: https://lame.sourceforge.io/
   The Rust bindings, mp3lame-sys and mp3lame-encoder, are LGPL-3.0; see
-  THIRD-PARTY-CRATES. The source of stemd is at https://github.com/nsaintot/stemd,
+  THIRD-PARTY-CRATES. The source of stemd is at https://github.com/ntsr-division/stemd,
   and docs/building.md there shows how to rebuild stemd-server, so it can be
   relinked against a modified LAME.
 

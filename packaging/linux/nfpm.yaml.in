@@ -7,14 +7,14 @@ name: stemd
 version: ${VERSION}
 arch: ${ARCH}
 platform: linux
-maintainer: nsaintot <neoternon@gmail.com>
+maintainer: ntsr-division <contact@ntsr.dev>
 description: |
   Stem separation service with a drop window.
   stemd separates a track into stems on an NVIDIA GPU and serves the result
   over HTTP, announcing itself on the local network with mDNS. It bundles the
   CUDA runtime and cuDNN; it needs the NVIDIA driver, 580 or later.
 vendor: stemd
-homepage: https://github.com/nsaintot/stemd
+homepage: https://github.com/ntsr-division/stemd
 license: MIT OR Apache-2.0
 section: sound
 

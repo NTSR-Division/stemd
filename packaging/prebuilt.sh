@@ -27,7 +27,7 @@ archs_var="CUDA_ARCHS_$platform"
 sha_var="SHA256_$platform"
 archs="${!archs_var:?no CUDA_ARCHS_$platform in mlx-prebuilt.env}"
 asset="mlx-cuda-$os-$arch.$ext"
-repo="${GITHUB_REPOSITORY:-nsaintot/stemd}"
+repo="${GITHUB_REPOSITORY:-ntsr-division/stemd}"
 
 case "${1:-}" in
     archs)

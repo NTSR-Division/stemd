@@ -908,7 +908,7 @@ answer carries:
 
 ```
 Deprecation: true
-Link: <https://github.com/nsaintot/stemd/blob/main/docs/api.md>; rel="deprecation"; type="text/html"
+Link: <https://github.com/ntsr-division/stemd/blob/main/docs/api.md>; rel="deprecation"; type="text/html"
 ```
 
 The server logs one warning per client address that calls `/v1`, and the

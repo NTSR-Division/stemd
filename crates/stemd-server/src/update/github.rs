@@ -9,7 +9,7 @@ use serde::Deserialize;
 
 /// The most recent releases. Model releases such as `models-v3` are in this list
 /// and can be GitHub's "latest", so [`latest`] picks the newest `v*` tag.
-const RELEASES: &str = "https://api.github.com/repos/nsaintot/stemd/releases?per_page=30";
+const RELEASES: &str = "https://api.github.com/repos/ntsr-division/stemd/releases?per_page=30";
 
 /// A release, as the API describes it.
 #[derive(Clone, Debug, Deserialize)]
@@ -95,7 +95,7 @@ mod tests {
 
     const SAMPLE: &str = r#"{
         "tag_name": "v0.2.0",
-        "html_url": "https://github.com/nsaintot/stemd/releases/tag/v0.2.0",
+        "html_url": "https://github.com/ntsr-division/stemd/releases/tag/v0.2.0",
         "draft": false,
         "assets": [
             {"name": "stemd-0.2.0-windows-x64.zip", "size": 1, "digest": null,
