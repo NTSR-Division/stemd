@@ -34,7 +34,7 @@ fn sin_embedding(length: i32, dim: i32) -> Result<Array> {
         &ops::divide(&adim, Array::from_f32((half - 1) as f32))?,
     )?;
     let phase = ops::divide(&pos, &denom)?;
-    Ok(ops::concatenate_axis(
+    Ok(ops::concatenate(
         &[ops::cos(&phase)?, ops::sin(&phase)?],
         -1,
     )?)
@@ -65,7 +65,7 @@ fn sin_embedding_2d(d_model: i32, height: i32, width: i32) -> Result<Array> {
     let (sin_w, cos_w) = axis(width)?;
     let sin_w = ops::broadcast_to(&sin_w.reshape(&[terms, 1, width])?, &[terms, height, width])?;
     let cos_w = ops::broadcast_to(&cos_w.reshape(&[terms, 1, width])?, &[terms, height, width])?;
-    let pe_w = ops::stack_axis(&[sin_w, cos_w], 1)?.reshape(&[half, height, width])?;
+    let pe_w = ops::stack(&[sin_w, cos_w], 1)?.reshape(&[half, height, width])?;
 
     let (sin_h, cos_h) = axis(height)?;
     let sin_h = ops::broadcast_to(
@@ -76,9 +76,9 @@ fn sin_embedding_2d(d_model: i32, height: i32, width: i32) -> Result<Array> {
         &cos_h.reshape(&[terms, height, 1])?,
         &[terms, height, width],
     )?;
-    let pe_h = ops::stack_axis(&[sin_h, cos_h], 1)?.reshape(&[half, height, width])?;
+    let pe_h = ops::stack(&[sin_h, cos_h], 1)?.reshape(&[half, height, width])?;
 
-    let pe = ops::concatenate_axis(&[pe_w, pe_h], 0)?;
+    let pe = ops::concatenate(&[pe_w, pe_h], 0)?;
     Ok(pe.reshape(&[1, d_model, height, width])?)
 }
 
@@ -214,7 +214,8 @@ impl Attention {
         // pass, costs the same either way.
         let head_dim = *qh.shape().last().expect("a last axis");
         let scale = 1.0 / (head_dim as f32).sqrt();
-        let attended = mlx_rs::fast::scaled_dot_product_attention(&qh, &kh, &vh, scale, None)?;
+        let attended =
+            mlx_rs::fast::scaled_dot_product_attention(&qh, &kh, &vh, scale, None, None)?;
 
         let s = attended.shape().to_vec();
         let merged = ops::transpose_axes(&attended, &[0, 2, 1, 3][..])?.reshape(&[

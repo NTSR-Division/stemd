@@ -98,7 +98,7 @@ pub fn null_db(got: &Array, want: &Array) -> f64 {
     let diff = ops::subtract(got, want).expect("same shapes");
     let rms = |a: &Array| -> f64 {
         let sq = ops::multiply(a, a).expect("square");
-        f64::from(ops::mean(&sq, None).expect("mean").item::<f32>()).sqrt()
+        f64::from(ops::mean(&sq, None).expect("mean").item_cast::<f32>()).sqrt()
     };
     let (e, r) = (rms(&diff), rms(want));
     if e == 0.0 {

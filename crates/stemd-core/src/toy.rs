@@ -41,7 +41,7 @@ impl Chunked for Model {
             &mean,
         )?;
         let bass = ops::multiply(&ops::multiply(chunk, chunk)?, Array::from_f32(0.1))?;
-        Ok(ops::stack_axis(&[drums, vocals, bass], 1)?)
+        Ok(ops::stack(&[drums, vocals, bass], 1)?)
     }
 }
 

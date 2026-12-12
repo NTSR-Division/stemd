@@ -10,33 +10,23 @@
 
 /// The bytes MLX holds for arrays that still exist.
 pub fn active() -> usize {
-    let mut bytes = 0;
-    // SAFETY: writes one `size_t` through a pointer to a live local.
-    unsafe { mlx_sys::mlx_get_active_memory(&mut bytes) };
-    bytes
+    mlx_rs::memory::active_memory().unwrap_or(0)
 }
 
 /// The bytes MLX holds for arrays that no longer exist.
 pub fn cached() -> usize {
-    let mut bytes = 0;
-    // SAFETY: as above.
-    unsafe { mlx_sys::mlx_get_cache_memory(&mut bytes) };
-    bytes
+    mlx_rs::memory::cache_memory().unwrap_or(0)
 }
 
 /// The most MLX has held at once since the process started.
 pub fn peak() -> usize {
-    let mut bytes = 0;
-    // SAFETY: as above.
-    unsafe { mlx_sys::mlx_get_peak_memory(&mut bytes) };
-    bytes
+    mlx_rs::memory::peak_memory().unwrap_or(0)
 }
 
 /// Give back everything MLX is holding for arrays that are gone, and report how
 /// much that was. Nothing live is touched, so a loaded model stays loaded.
 pub fn release() -> usize {
     let before = cached();
-    // SAFETY: frees only buffers no array refers to; MLX owns the bookkeeping.
-    unsafe { mlx_sys::mlx_clear_cache() };
+    let _ = mlx_rs::memory::clear_cache();
     before.saturating_sub(cached())
 }
