@@ -205,7 +205,7 @@ impl RmsNorm {
     }
 
     fn forward(&self, x: &Array) -> Result<Array> {
-        Ok(mlx_rs::fast::rms_norm(x, &self.gamma, 1e-12)?)
+        Ok(mlx_rs::fast::rms_norm(x, Some(&self.gamma), 1e-12)?)
     }
 }
 
@@ -270,7 +270,7 @@ impl BandSplit {
             out.push(project.forward(&norm.forward(&slice)?)?);
             at += width;
         }
-        Ok(ops::stack_axis(&out, -2)?)
+        Ok(ops::stack(&out, -2)?)
     }
 }
 
@@ -358,7 +358,7 @@ impl Pope {
             // Interleaved: [..., D, 2] flattened is (cos_0, sin_0, cos_1, ...),
             // which is the order `rearrange(..., '... d two')` produces and the
             // order the trained weights expect.
-            let stacked = ops::stack_axis(&[real, imag], -1)?;
+            let stacked = ops::stack(&[real, imag], -1)?;
             let mut shape = stacked.shape().to_vec();
             let two = shape.pop().expect("a last axis");
             let last = shape.last_mut().expect("a depth axis");
@@ -432,7 +432,7 @@ impl Attention {
             None => {
                 let q = rope(&part(0))?;
                 let k = rope(&part(1))?;
-                mlx_rs::fast::scaled_dot_product_attention(&q, &k, &v, scale, None)?
+                mlx_rs::fast::scaled_dot_product_attention(&q, &k, &v, scale, None, None)?
             }
             // Polar doubles the depth of q and k and leaves v alone, so the fused kernel, which
             // wants one head size for all three, cannot be used. The written-out form costs an
@@ -573,7 +573,7 @@ impl MaskEstimator {
             let gate = both.index((.., .., half..2 * half));
             out.push(ops::multiply(&value, &ops::sigmoid(&gate)?)?);
         }
-        Ok(ops::concatenate_axis(&out, -1)?)
+        Ok(ops::concatenate(&out, -1)?)
     }
 }
 
@@ -661,7 +661,7 @@ impl BsRoformer {
         let shape = real.shape().to_vec();
         let (batch, channels, bins, frames) = (shape[0], shape[1], shape[2], shape[3]);
         // [B, C, F, N] each -> [B, C, F, N, 2]
-        let paired = ops::stack_axis(&[real.clone(), imag.clone()], -1)?;
+        let paired = ops::stack(&[real.clone(), imag.clone()], -1)?;
         // -> [B, N, F, C, 2] -> [B, N, F * C * 2]
         let ordered = ops::transpose_axes(&paired, &[0, 3, 2, 1, 4][..])?;
         Ok(ordered.reshape(&[batch, frames, bins * channels * 2])?)
@@ -732,7 +732,7 @@ impl BsRoformer {
         let stems = (0..self.masks.len())
             .map(|stem| self.apply(&self.mask(stem, &features)?, &real, &imag, samples))
             .collect::<Result<Vec<_>>>()?;
-        Ok(ops::stack_axis(&stems, 1)?)
+        Ok(ops::stack(&stems, 1)?)
     }
 
     /// Apply a mask to the spectrogram it was estimated from, and invert.

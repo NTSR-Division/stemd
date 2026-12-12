@@ -29,14 +29,11 @@ serde_json = "1"
 thiserror = "2"
 tracing = "0.1"
 
-# MLX, forked to build on platforms other than Apple silicon. `mlx-sys` 0.2.0
-# emits Apple-only link directives and bundles an mlx-c with no CUDA backend and
-# no x86 half type. 0.25.3 and 0.2.0 are the newest published versions of the
-# two crates, and neither has a `cuda` feature, so no upgrade fixes this. See
+# MLX, forked to build on Linux and Windows and against CUDA: upstream mlx-sys
+# builds on macOS only. mlx-rs reaches mlx-sys by a path inside the fork. See
 # vendor/mlx-rs-stemd.
 #
 # A clone needs `--recurse-submodules`, or `git submodule update --init`
 # afterwards; without it these paths do not exist and cargo reports that.
 [patch.crates-io]
-mlx-sys = { path = "vendor/mlx-rs-stemd/mlx-sys" }
 mlx-rs = { path = "vendor/mlx-rs-stemd/mlx-rs" }

@@ -75,11 +75,11 @@ impl Separate for Stub {
 
 /// Wrap an already built separator as the build closure the worker takes. Valid only for stubs,
 /// which allocate nothing on any thread.
-fn ready(separator: impl Separate + 'static) -> BuildSeparator {
+fn ready(separator: impl Separate + Send + 'static) -> BuildSeparator {
     Box::new(move || Ok(Box::new(separator) as Box<dyn Separate>))
 }
 
-fn start(separator: impl Separate + 'static, cache: Arc<Cache>) -> Queue {
+fn start(separator: impl Separate + Send + 'static, cache: Arc<Cache>) -> Queue {
     Queue::start(ready(separator), 8, cache)
         .expect("a stub always builds")
         .0
