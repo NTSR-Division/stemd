@@ -60,8 +60,6 @@ pub fn show(ui: &mut egui::Ui, launch: &Launch, view: &mut View, brushes: &Brush
     let (dt, now) = (globe::frame_dt(&ctx), ctx.input(|i| i.time));
     if view.motion.step(dt, now, &drive) {
         ctx.request_repaint();
-    } else {
-        ctx.request_repaint_after(super::REPAINT_INTERVAL);
     }
 
     if let Some(preset) = body(ui, &stage, &palette, brushes, view) {

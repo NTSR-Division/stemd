@@ -9,3 +9,4 @@ Terminal=false
 Categories=AudioVideo;Audio;
 Keywords=stems;separation;demucs;audio;
 StartupNotify=true
+StartupWMClass=Stemd

@@ -2,7 +2,7 @@
 //!
 //! macOS App Nap and Windows power throttling slow down a process whose window is hidden or
 //! minimized: lower CPU priority, delayed timers, slower disk I/O. The process opts out for its whole
-//! run. A hidden window still does no work, because eframe skips the UI of a covered or minimized
+//! run. A hidden window still draws nothing, because eframe skips the UI of a covered or minimized
 //! window.
 
 pub use imp::opt_out;

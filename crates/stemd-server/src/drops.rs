@@ -131,6 +131,14 @@ impl Dropped {
         })
     }
 
+    /// A drop that failed, for the window's tests.
+    #[cfg(test)]
+    pub fn failed(title: &str) -> Arc<Self> {
+        let dropped = Self::working(title, Progress::new(Stage::Failed));
+        dropped.set(State::Failed("failed".to_owned()));
+        dropped
+    }
+
     fn set(&self, stage: State) {
         *self.state.lock() = stage;
     }
@@ -337,7 +345,7 @@ impl Drop for Turn<'_> {
 
 impl Drops {
     /// Insert a drop at the top, replacing any with the same source to avoid duplicates.
-    fn remember(&self, dropped: Arc<Dropped>) {
+    pub fn remember(&self, dropped: Arc<Dropped>) {
         let mut recent = self.recent.lock();
         recent.retain(|other| other.source != dropped.source);
         recent.insert(0, dropped);

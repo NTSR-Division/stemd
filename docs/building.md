@@ -80,10 +80,10 @@ a cap, the build runs a 32 GB machine out of memory. cmake-rs passes cargo's job
 count to the build, so the command sets both.
 
 To build on your own machine instead, install `libavahi-compat-libdnssd-dev`,
-`liblapacke-dev`, the CUDA toolkit and cuDNN 9.5 or later, set `CUDNN_PATH` to
-cuDNN, and set `MLX_BUILD_CUDA=1`. The cudnn-frontend that MLX builds against
-calls `cudnnBackendPopulateCudaGraph`, which first appeared in cuDNN 9.5. An
-older cuDNN builds, but finds no execution plan at run time.
+`libdbus-1-dev`, `liblapacke-dev`, the CUDA toolkit and cuDNN 9.5 or later, set
+`CUDNN_PATH` to cuDNN, and set `MLX_BUILD_CUDA=1`. The cudnn-frontend that MLX
+builds against calls `cudnnBackendPopulateCudaGraph`, which first appeared in
+cuDNN 9.5. An older cuDNN builds, but finds no execution plan at run time.
 
 ## Packaging
 

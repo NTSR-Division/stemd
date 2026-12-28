@@ -20,8 +20,13 @@ const GAP: f32 = 14.0;
 /// A fraction as a whole number of per cent.
 ///
 /// Rounded down, so a bar that has not finished never reads 100%.
+pub fn whole_percent(fraction: f32) -> u8 {
+    (fraction.clamp(0.0, 1.0) * 100.0).floor() as u8
+}
+
+/// [`whole_percent`] as text, such as `42%`.
 pub fn percent(fraction: f32) -> String {
-    format!("{}%", (fraction.clamp(0.0, 1.0) * 100.0).floor())
+    format!("{}%", whole_percent(fraction))
 }
 
 /// Free bytes on the cache's volume, read at most every two seconds.

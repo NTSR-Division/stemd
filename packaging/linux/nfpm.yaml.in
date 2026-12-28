@@ -40,10 +40,10 @@ rpm:
   compression: zstd
 
 # The libraries stage.sh does not vendor: the display stack, which winit and
-# glutin open at run time, and D-Bus, which avahi-client talks through. The
-# driver (libcuda.so.1) is not a dependency: Debian names it libcuda1, Ubuntu
-# libnvidia-compute-<version>, and a .run install provides it outside any
-# package. The launcher warns when it is missing.
+# glutin open at run time, and D-Bus, for avahi-client and the progress bar on
+# the launcher icon. The driver (libcuda.so.1) is not a dependency: Debian names
+# it libcuda1, Ubuntu libnvidia-compute-<version>, and a .run install provides it
+# outside any package. The launcher warns when it is missing.
 overrides:
   deb:
     depends:
