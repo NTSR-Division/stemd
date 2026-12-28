@@ -19,7 +19,7 @@ tracing.workspace = true
 stemd-mlx = { path = "../stemd-mlx" }
 # 16-bit quantisation and the FLAC encoder, shared with the CLI.
 stemd-audio = { path = "../stemd-audio" }
-mlx-rs = { version = "0.25", features = ["metal", "safetensors"] }
+mlx-rs = { version = "0.34", features = ["metal", "safetensors"] }
 flacenc = { version = "0.5.1", default-features = false, features = ["log", "par"] }
 rubato = "5.0.0"
 mp3lame-encoder = "0.2.4"

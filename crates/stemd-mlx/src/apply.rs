@@ -280,7 +280,7 @@ impl Accumulator {
         if let Some(k) = self.done.iter().position(|d| !d) {
             bail!("segment {k} was never added");
         }
-        let smallest = ops::min(&self.sum_weight, None)?.item::<f32>();
+        let smallest = ops::min(&self.sum_weight, None)?.item_cast::<f32>();
         if smallest <= 0.0 {
             bail!("some samples were covered by no segment; the overlap is too small");
         }
@@ -430,7 +430,7 @@ mod tests {
             let mean = ops::mean_axes(chunk, &[2], true)?;
             let a = ops::multiply(chunk, Array::from_f32(1.5))?;
             let b = ops::add(&ops::sin(chunk)?, &mean)?;
-            Ok(ops::stack_axis(&[a, b], 1)?)
+            Ok(ops::stack(&[a, b], 1)?)
         }
     }
 

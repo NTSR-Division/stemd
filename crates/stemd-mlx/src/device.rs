@@ -81,7 +81,11 @@ impl Accelerator {
 
     /// Point MLX at the CPU and return [`Self::Cpu`].
     fn demote() -> Self {
-        Device::set_default(&Device::cpu());
+        // SAFETY: runs once, inside `DECIDED`'s initializer, which the server reaches at startup
+        // before any separation. The probe thread has finished with MLX and only parks.
+        if let Err(e) = unsafe { Device::set_default(&Device::cpu()) } {
+            tracing::warn!("cpu default: {e}");
+        }
         Self::Cpu
     }
 
@@ -147,9 +151,9 @@ fn gpu_computes() -> bool {
         mlx_rs::transforms::eval([&product, &restored, &filtered])?;
 
         let near = |value: f32, want: f32| (value - want).abs() < 1e-3;
-        Ok(near(ops::sum(&product, None)?.item::<f32>(), 54.0)
-            && near(ops::sum(&restored, None)?.item::<f32>(), 8.0)
-            && near(ops::sum(&filtered, None)?.item::<f32>(), 18.0))
+        Ok(near(ops::sum(&product, None)?.item_cast::<f32>(), 54.0)
+            && near(ops::sum(&restored, None)?.item_cast::<f32>(), 8.0)
+            && near(ops::sum(&filtered, None)?.item_cast::<f32>(), 18.0))
     }
     probe().unwrap_or(false)
 }

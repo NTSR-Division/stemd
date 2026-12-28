@@ -71,7 +71,7 @@ fn complex_as_channels_interleaves_the_way_the_model_expects() {
 
     let shape = z.shape().to_vec();
     let (b, c, f, t) = (shape[0], shape[1], shape[2], shape[3]);
-    let stacked = ops::stack_axis(
+    let stacked = ops::stack(
         &[
             ops::real(&z).expect("real part"),
             ops::imag(&z).expect("imaginary part"),

@@ -54,7 +54,7 @@ pub fn reflect_pad(x: &Array, left: i32, right: i32) -> Result<Array> {
         let idx = Array::from_iter((n - 1 - right..n - 1).rev(), &[right]);
         parts.push(x.take_axis(&idx, -1)?);
     }
-    Ok(ops::concatenate_axis(&parts, -1)?)
+    Ok(ops::concatenate(&parts, -1)?)
 }
 
 /// The ordinary transform, over the last axis.

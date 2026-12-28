@@ -124,7 +124,7 @@ fn rms_norm_agrees_with_its_arithmetic_at_every_width() {
             "rms_norm",
             dtype,
             floor,
-            |x, g| mlx_rs::fast::rms_norm(x, g, RMS_EPS).expect("rms_norm"),
+            |x, g| mlx_rs::fast::rms_norm(x, Some(g), RMS_EPS).expect("rms_norm"),
             |x, g| rms_norm_written_out(x, g, RMS_EPS),
         );
     }

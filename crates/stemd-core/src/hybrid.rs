@@ -91,7 +91,7 @@ mod research;
 
 /// One model, and which of its outputs this arrangement wants.
 struct Half {
-    model: Box<dyn Chunked + Send>,
+    model: Box<dyn Chunked>,
     /// The source to keep. A fine-tuned demucs checkpoint produces all four sources but is tuned
     /// for only one; BS-RoFormer produces one.
     source: i32,

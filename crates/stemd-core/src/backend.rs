@@ -28,7 +28,8 @@ pub struct BackendInfo {
     pub parts: Vec<String>,
 }
 
-pub trait Separate: Send {
+/// Not `Send`: a model's MLX arrays stay on the thread that built them.
+pub trait Separate {
     fn info(&self) -> BackendInfo;
 
     /// True when the models expect the whole mix's [`Normalisation`].

@@ -476,7 +476,7 @@ impl HtDemucs {
 fn complex_as_channels(z: &Array) -> Result<Array> {
     let s = z.shape().to_vec();
     let (b, c, f, t) = (s[0], s[1], s[2], s[3]);
-    let stacked = ops::stack_axis(&[ops::real(z)?, ops::imag(z)?], 2)?;
+    let stacked = ops::stack(&[ops::real(z)?, ops::imag(z)?], 2)?;
     Ok(stacked.reshape(&[b, c * 2, f, t])?)
 }
 

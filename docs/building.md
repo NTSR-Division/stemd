@@ -14,8 +14,7 @@ The submodule is `vendor/mlx-rs-stemd`, a fork of MLX's Rust bindings that
 builds on platforms other than Apple silicon. Without it, cargo cannot resolve MLX.
 For a clone made without `--recurse-submodules`, run
 `git submodule update --init`.
-The newest published `mlx-rs` and `mlx-sys` (0.25.3 and 0.2.0) declare no CUDA
-feature, so the build uses the fork.
+Upstream `mlx-sys` builds on macOS only, so the build uses the fork.
 
 Every platform needs `cmake` on `PATH` and Rust 1.89 or later. MLX builds from
 source on the first `cargo build`.
