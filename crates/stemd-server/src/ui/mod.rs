@@ -23,6 +23,7 @@ mod icons;
 mod logs;
 #[cfg(test)]
 mod probe;
+mod progress;
 mod quit;
 mod recents;
 mod section;
@@ -45,6 +46,9 @@ use crate::state::AppState;
 use crate::switch::SwitchState;
 
 use theme::{Brushes, Glass, Palette};
+
+/// The app's name, as the window title shows it.
+const TITLE: &str = "Stemd";
 
 const WINDOW_SIZE: [f32; 2] = [560.0, 600.0 + titlebar::HEIGHT];
 const MIN_WINDOW_SIZE: [f32; 2] = [480.0, 520.0 + titlebar::HEIGHT];
@@ -92,7 +96,8 @@ const TOP: i8 = if titlebar::HEIGHT > 0.0 {
 const GAP: i8 = 10;
 
 /// The repaint interval at rest, which picks up state written by other threads. While anything
-/// moves, the window repaints every frame.
+/// moves, the window repaints every frame. A hidden window draws nothing at this interval and only
+/// updates its [`progress`].
 const REPAINT_INTERVAL: std::time::Duration = std::time::Duration::from_millis(250);
 
 /// The window's icon, compiled in.
@@ -109,7 +114,7 @@ pub fn run(launch: Arc<Launch>) -> Result<(), eframe::Error> {
     let mut viewport = egui::ViewportBuilder::default()
         .with_inner_size(WINDOW_SIZE)
         .with_min_inner_size(MIN_WINDOW_SIZE)
-        .with_title("Stemd");
+        .with_title(TITLE);
     // The backdrop runs under the title bar, which keeps only its buttons; see
     // `titlebar`.
     #[cfg(target_os = "macos")]
@@ -158,6 +163,7 @@ pub fn run(launch: Arc<Launch>) -> Result<(), eframe::Error> {
     }
 
     eframe::run_native(
+        // The WM_CLASS and the Wayland app_id, which `StartupWMClass` in `stemd.desktop` repeats.
         "Stemd",
         options,
         Box::new(move |cc| {
@@ -168,6 +174,8 @@ pub fn run(launch: Arc<Launch>) -> Result<(), eframe::Error> {
                 brushes: Brushes::new(&cc.egui_ctx),
                 first_run: starting::View::default(),
                 window: None,
+                progress: progress::Indicator::default(),
+                minimized: false,
             }))
         }),
     )
@@ -179,9 +187,34 @@ struct App {
     brushes: Brushes,
     first_run: starting::View,
     window: Option<Window>,
+    progress: progress::Indicator,
+    minimized: bool,
 }
 
 impl eframe::App for App {
+    /// Shows the progress outside the window. eframe also calls this while the window is hidden.
+    fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        self.minimized = ctx.input(|i| i.viewport().minimized == Some(true));
+        let fraction = match self.launch.ready() {
+            Some(state) => {
+                let batch = self.window.as_mut().map_or(&[][..], Window::gather_batch);
+                progress::of_server(state, batch)
+            }
+            None => progress::of_startup(&self.launch.stage()),
+        };
+        self.progress.show(ctx, frame, fraction);
+        ctx.request_repaint_after(REPAINT_INTERVAL);
+    }
+
+    /// eframe's default, or never while minimized: Windows reports a minimized window as 0x0.
+    fn auto_save_interval(&self) -> std::time::Duration {
+        if self.minimized {
+            std::time::Duration::MAX
+        } else {
+            std::time::Duration::from_secs(30)
+        }
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         if self.window.is_none()
             && let Some(state) = self.launch.ready()
@@ -560,8 +593,6 @@ impl Window {
         };
         if self.motion.step(dt, now, &drive) {
             theme::request_frame(ctx);
-        } else {
-            ctx.request_repaint_after(REPAINT_INTERVAL);
         }
     }
 
@@ -811,9 +842,8 @@ impl Window {
         }
     }
 
-    /// Fold new drops, including file-picker drops, into the batch and fire the start and finish
-    /// effects.
-    fn follow_batch(&mut self, now: f64) {
+    /// Fold new drops, including file-picker drops, into the batch, and return it.
+    fn gather_batch(&mut self) -> &[Arc<Dropped>] {
         let fresh: Vec<Arc<Dropped>> = self
             .state
             .drops
@@ -822,14 +852,20 @@ impl Window {
             .rev()
             .filter(|d| d.is_running() && !self.batch.iter().any(|b| Arc::ptr_eq(b, d)))
             .collect();
-        if !fresh.is_empty() && !self.batch_running {
+        if !fresh.is_empty() && !self.batch.iter().any(|d| d.is_running()) {
             self.batch.clear();
+        }
+        self.batch.extend(fresh);
+        &self.batch
+    }
+
+    /// Fire the batch's start and finish effects.
+    fn follow_batch(&mut self, now: f64) {
+        let running = self.gather_batch().iter().any(|d| d.is_running());
+        if running && !self.batch_running {
             self.note = None;
             self.motion.fire(globe::Fx::Start, now);
         }
-        self.batch.extend(fresh);
-
-        let running = self.batch.iter().any(|d| d.is_running());
         if self.batch_running && !running {
             let done = self
                 .batch

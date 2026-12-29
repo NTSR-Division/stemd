@@ -56,23 +56,40 @@ winit = { version = "0.30.13", default-features = false, features = ["x11"] }
 zip = { version = "2", default-features = false, features = ["deflate"] }
 # Free disk space (see `disk.rs`); ShellExecuteW starts the updater's Setup; the
 # registry gives the install mode, and the token says whether the process can
-# elevate; SetProcessInformation turns power throttling off (see `throttling`).
+# elevate; SetProcessInformation turns power throttling off (see `throttling`);
+# COM creates the taskbar list (see `ui::progress`).
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
     "Win32_Security",
     "Win32_Storage_FileSystem",
+    "Win32_System_Com",
     "Win32_System_Registry",
     "Win32_System_SystemInformation",
     "Win32_System_Threading",
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
 ] }
+# The window's handle, for its taskbar button (see `ui::progress`).
+raw-window-handle = "0.6"
 
-# Sparkle, through the Objective-C runtime (see `update::sparkle`), and the App
-# Nap opt-out (see `throttling`).
+# Sparkle, through the Objective-C runtime (see `update::sparkle`), the App Nap
+# opt-out (see `throttling`), and the Dock icon's progress bar (see
+# `ui::progress`).
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6"
-objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSBundle", "NSProcessInfo", "NSString"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSApplication",
+    "NSBezierPath",
+    "NSColor",
+    "NSDockTile",
+    "NSImage",
+    "NSResponder",
+    "NSView",
+    # Gates the calls that take a CGFloat.
+    "objc2-core-foundation",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSBundle", "NSGeometry", "NSProcessInfo", "NSString"] }
 
 [target.'cfg(unix)'.dependencies]
 # statvfs and sysctl; see `disk.rs`.

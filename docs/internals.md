@@ -115,7 +115,7 @@ a model the worker has not loaded yet.
 
 The process turns App Nap (macOS) and power throttling (Windows) off for its
 whole run (`throttling.rs`), so the queue runs at full speed while the window
-is hidden or minimized. The hidden window itself does no work: eframe skips the
+is hidden or minimized. The hidden window itself draws nothing: eframe skips the
 UI of a covered or minimized window.
 
 ## API design notes
@@ -198,6 +198,33 @@ explicitly in both modes instead of using `#[tokio::main]`.
 
 `ui/probe.rs` runs egui headless (`Context::run_ui` with synthetic input) to
 test the layout without a window.
+
+## Progress outside the window
+
+`ui/progress/` shows one percentage in the window title, such as `42% · Stemd`,
+and as a bar on the app's icon:
+
+| host | bar | through |
+| --- | --- | --- |
+| macOS | Dock icon | an `NSDockTile` content view that draws the icon and the bar under it |
+| Windows | taskbar button | `ITaskbarList3` |
+| Linux | launcher icon | the `com.canonical.Unity.LauncherEntry` signal on the session bus |
+
+The percentage is the first of these that is running:
+
+1. the drops, averaged over the batch
+2. a model download
+3. the running client job
+
+Sessions show no progress here, because they follow a playhead and may never
+cover their track.
+
+`App::logic` updates it about four times a second, also while the window is
+hidden or minimized.
+
+On Linux, Ubuntu's dock, Dash to Dock and KDE Plasma draw the bar. They match it
+to the window through `stemd.desktop`, which the `.deb` and the `.rpm` install.
+The AppImage installs no desktop entry, so it shows only the title.
 
 ## Logging
 

@@ -38,7 +38,7 @@ pub fn show(ui: &mut egui::Ui, palette: &Palette) {
 
     let painter = ui.painter();
     let name = painter.layout_no_wrap(
-        "Stemd".to_owned(),
+        super::TITLE.to_owned(),
         theme::font(12.0, Weight::Semibold),
         palette.text.gamma_multiply(dim),
     );
